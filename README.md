@@ -44,6 +44,28 @@ Intelligence* track.
 
 ---
 
+## Relevance to my capstone project (2027)
+
+My graduation project is a **tracked mobile robot with natural-language interaction**,
+where the perception layer must decide *what the robot is looking at* before the
+control layer acts on it. This repository is the same perception problem in a
+different domain, and the methodology transfers directly:
+
+| Capstone need | What this repo already provides |
+| --- | --- |
+| Segmenting what matters from what does not | 7-class per-pixel change map over two acquisitions, **IoU 0.905** on 200 held-out scenes |
+| Telling human-made from natural | 88.1% accuracy on the human-vs-natural split, with a pixel accuracy of 99.3% |
+| Running the model where it has to run | numpy-only serving - **no PyTorch in the serving path**, so the same trick runs on a robot's edge compute budget |
+| Reporting measured, not asserted | Every number in this README came out of an actual run; the incident report is generated from the model's own output, not a template |
+
+For the robot this maps onto onboard obstacle / scene segmentation running next to
+the control loop, under the same latency and memory constraints. The satellite
+imagery is the application domain; the perception-and-evaluation stack is the
+transferable part.
+
+
+---
+
 ## 1. The problem
 
 Two satellite passes over the same ground, months apart. A human can look at
