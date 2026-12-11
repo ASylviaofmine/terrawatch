@@ -39,19 +39,27 @@ captioned, generated from the model's own output.
                             incident report
 ```
 
-Built for **ORCA CODER · ORCATHON 2026** — *SpaceTech & Satellite
+Built for **ORCA CODERS · ORCATHON 2026** — *SpaceTech & Satellite
 Intelligence* track.
 
 ---
 
-## Relevance to my capstone project (2027)
+## Relation to my graduation project (2027)
 
-My graduation project is a **tracked mobile robot with natural-language interaction**,
-where the perception layer must decide *what the robot is looking at* before the
-control layer acts on it. This repository is the same perception problem in a
-different domain, and the methodology transfers directly:
+> **Status: planned, not yet built.** My graduation project is a **Coco-style
+> exploration robot** — a tracked platform with a sensor head, an expressive
+> display and a voice interface, so that a person can talk to it and it will
+> decide what to look at and how to move. The hardware design is still in
+> progress: the platform does not exist yet, and the exact sensing and
+> actuation stack is still being chosen. What follows is therefore about
+> *method*, not about a finished machine.
 
-| Capstone need | What this repo already provides |
+The requirement that shapes this project is a **perception layer that has to
+decide, on the fly, what the robot is looking at** before the control layer
+acts on it. This repository is that same problem in a different domain, and
+the methodology transfers directly:
+
+| Requirement | What this repo already provides |
 | --- | --- |
 | Segmenting what matters from what does not | 7-class per-pixel change map over two acquisitions, **IoU 0.905** on 200 held-out scenes |
 | Telling human-made from natural | 88.1% accuracy on the human-vs-natural split, with a pixel accuracy of 99.3% |
@@ -61,7 +69,7 @@ different domain, and the methodology transfers directly:
 For the robot this maps onto onboard obstacle / scene segmentation running next to
 the control loop, under the same latency and memory constraints. The satellite
 imagery is the application domain; the perception-and-evaluation stack is the
-transferable part.
+transferable part - and it is the part that is finished.
 
 
 ---
@@ -500,8 +508,8 @@ drafted the implementation: the initial skeleton of `tools/train.py` and
 `tools/evaluate.py`, the matplotlib figure styling, the Gradio app layout,
 and the wording of this README.
 
-**Pre-existing work reused** — none of the three earlier repositories
-(`defect-detection`, `nemotron-nav-agent`, `robot-nav-sim`) contributed
+**Pre-existing work reused** — none of the four earlier repositories
+(`defect-detection`, `nemotron-nav-agent`, `robot-nav-sim`, `SUDOKU_web`) contributed
 code to this project. What carried over is *method*, not source: the
 "measured numbers or it did not happen" discipline, the habit of shipping
 a self-test that proves the deployed code path matches the trained one, and
